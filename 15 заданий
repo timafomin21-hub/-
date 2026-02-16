@@ -1,0 +1,157 @@
+
+type Hobby = "Спорт" | "Танцы" | "Игры" | "Музыка";
+
+let myHobby: Hobby;
+myHobby = "Спорт";
+myHobby = "Музыка";
+
+myHobby = "Чтение"; 
+
+
+type Extra = "Математика" | "Биология" | "Робототехника" | "Рисование";
+type Facultative = Hobby | Extra;
+
+let choice1: Facultative = "Танцы";
+let choice2: Facultative = "Робототехника"; 
+
+type Student = {
+    name: string;
+    age: number;
+    facultative: Facultative;
+};
+
+const student1: Student = { name: "Алексей", age: 18, facultative: "Спорт" };
+const student2: Student = { name: "Мария", age: 19, facultative: "Биология" };
+interface StudentI {
+    name: string;
+    age: number;
+    facultative: Facultative;
+}
+
+const studentI1: StudentI = { name: "Игорь", age: 20, facultative: "Игры" };
+const studentI2: StudentI = { name: "Елена", age: 21, facultative: "Рисование" };
+
+type Age = 16 | 17 | 18 | 19;
+
+
+type Group = "A" | "B" | "C";
+
+type RefinedStudent = {
+    name: string;
+    age: Age;
+    facultative: Facultative;
+    group: Group;
+};
+
+const topStudent: RefinedStudent = {
+    name: "канчыр",
+    age: 27, 
+    facultative: "музыка",
+    group: "A"
+};
+
+
+class StudentClass {
+    constructor(
+        public name: string,
+        public age: Age,
+        public facultative: Facultative
+    ) {}
+
+   
+    info(): string {
+        return `${this.name}, ${this.age}, ${this.facultative}`;
+    }
+}
+
+const s1 = new StudentClass("Иван", 17, "Математика");
+const s2 = new StudentClass("Анна", 18, "Танцы");
+
+console.log(s1.info());
+console.log(s2.info());
+
+
+class School {
+    students: StudentClass[] = [];
+
+    addStudent(student: StudentClass): void {
+        this.students.push(student);
+    }
+
+   
+    listNames(): string[] {
+        return this.students.map(s => s.name);
+    }
+
+   
+    countByFacultative(f: Facultative): number {
+        return this.students.filter(s => s.facultative === f).length;
+    }
+
+   
+    findByName(name: string): StudentClass | null {
+        return this.students.find(s => s.name === name) || null;
+    }
+
+   
+    removeByName(name: string): boolean {
+        const index = this.students.findIndex(s => s.name === name);
+        if (index !== -1) {
+            this.students.splice(index, 1);
+            return true;
+        }
+        return false;
+    }
+}
+
+const mySchool = new School();
+mySchool.addStudent(s1);
+mySchool.addStudent(s2);
+mySchool.addStudent(new StudentClass("Дмитрий", 16, "Математика"));
+
+type SchoolEvent = 
+    | { type: "add"; student: StudentClass }
+    | { type: "remove"; name: string };
+
+
+function handleEvent(school: School, event: SchoolEvent): void {
+    switch (event.type) {
+        case "add":
+         
+            school.addStudent(event.student);
+            console.log(`Событие: Студент ${event.student.name} добавлен.`);
+            break;
+        case "remove":
+           
+            const success = school.removeByName(event.name);
+            console.log(
+                success 
+                ? `Событие: Студент ${event.name} удален.` 
+                : `Событие: Студент ${event.name} не найден.`
+            );
+            break;
+    }
+}
+
+
+const newStudent = new StudentClass("Кирилл", 17, "Робототехника");
+handleEvent(mySchool, { type: "add", student: newStudent });
+handleEvent(mySchool, { type: "remove", name: "Иван" });
+
+type Level = 1 | 2 | 3 | 4;
+
+function nextLevel(level: Level): Level {
+    if (level === 4) {
+        return 4; 
+    }
+   
+    return (level + 1) as Level;
+}
+
+
+let studentLevel: Level = 2;
+studentLevel = nextLevel(studentLevel); 
+console.log(`Новый уровень: ${studentLevel}`);
+
+studentLevel = nextLevel(4);
+console.log(`Уровень после максимума: ${studentLevel}`);

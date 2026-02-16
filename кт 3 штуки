@@ -1,0 +1,346 @@
+rr = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+print(rr)
+print(rr[::-1])
+
+import random
+
+def main():
+    try:
+
+        rows = int(input("Введите количество строк: "))
+        cols = int(input("Введите количество столбцов: "))
+
+        if rows < 2 or cols < 1:
+            print("Для корректной работы нужно минимум 2 строки и 1 столбец.")
+            return
+
+ 
+        matrix = [[random.randint(-20, 20) for _ in range(cols)] for _ in range(rows)]
+
+        print("\nСгенерированная матрица:")
+        for row in matrix:
+            print(row)
+
+  
+        minem = min(min(row) for row in matrix)
+
+        
+        second = matrix[1]
+
+      
+        first = [row[0] for row in matrix]
+
+        print(f"\nМинимальный элемент: {minem}")
+        print(f"Вторая строка: {second}")
+        print(f"Первый столбец: {first}")
+
+    except ValueError:
+        print("Пожалуйста, введите целые числа.")
+
+if __name__ == "__main__":
+    main()
+
+    
+    
+    def main():
+    try:
+      
+        n = int(input("Введите количество элементов массива: "))
+
+        if n < 2:
+            print("Массив слишком мал для поиска пары чисел.")
+            return
+
+        array = []
+        print(f"Введите {n} чисел(ла) по одному:")
+
+       
+        for i in range(n):
+            val = int(input(f"Элемент {i+1}: "))
+            array.append(val)
+
+     
+        print(f"\nВаш массив: {array}")
+
+      
+        found_zeros = False
+        
+       
+        for i in range(len(array) - 1):
+            if array[i] == 0 and array[i+1] == 0:
+                found_zeros = True
+                break  # Если нашли, дальше проверять нет смысла
+
+      
+        if found_zeros:
+            print("Результат: Да, в массиве есть два подряд идущих нуля.")
+        else:
+            print("Результат: Нет, двух подряд идущих нулей не найдено.")
+
+    except ValueError:
+        print("Ошибка: Вводите только целые числа.")
+
+if __name__ == "__main__":
+    main()
+
+
+
+    import random
+
+def main():
+    try:
+    
+        n = int(input("Введите количество элементов массива: "))
+        
+    
+        min_val = -50
+        max_val = 50
+
+        array = [random.randint(min_val, max_val) for _ in range(n)]
+        
+        print(f"\nСгенерированный массив:\n{array}")
+
+   
+        count_div_3 = 0 
+        even_sum = 0    
+        even_count = 0   
+
+     
+        for num in array:
+        
+            if num % 3 == 0:
+                count_div_3 += 1
+         
+            if num % 2 == 0:
+                even_sum += num
+                even_count += 1
+
+      
+        if even_count > 0:
+            even_avg = even_sum / even_count
+        else:
+            even_avg = 0
+
+     
+        print("-" * 30)
+        print(f"Количество чисел, делящихся на 3: {count_div_3}")
+        
+        if even_count > 0:
+            print(f"Среднее арифметическое четных чисел: {even_avg:.2f}")
+        else:
+            print("В массиве не найдено четных чисел.")
+
+    except ValueError:
+        print("Ошибка: введите целое число.")
+
+if __name__ == "__main__":
+    main()
+
+
+
+
+
+    def print_hello(name):
+    print(f"Hello, {name}!")
+
+
+string = "Patrik"
+print_hello(string)
+
+
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return a
+    print(gcd(2,20))
+
+
+
+
+
+
+
+
+
+
+    result = 0
+print("Сейчас будет тест")
+
+print("Впрос 1:Какое устройство называют «мозгом» компьютера?")
+print("1. Жесткий диск 2. Процессор 3. Блок питания")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("Минимальная единица измерения информации — это:")
+print("1) Бит 2) Байт 3) Герц")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 1:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("3. Какое расширение имеют файлы языка программирования Python?")
+print("1).pt 2) .py 3) .pn")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("4. Какая комбинация клавиш обычно используется для копирования текста?")
+print("1) Ctrl + V 2) Ctrl + X 3) Ctrl + C")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 3:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("5. Что из перечисленного является языком разметки веб-страниц?")
+print("1) HTML 2) HTTP 3) SQL")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 1:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("6. Память, которая обнуляется при выключении компьютера:")
+print("1) ПЗУ (ROM) 2) ОЗУ (RAM) 3) SSD")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("7 . Сколько байт в одном килобайте (в информатике)?")
+print("1) Монитор 2) Клавиатура 3) Принтер")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("М8. Какое устройство предназначено для ввода информации?")
+print("1) Бит 2) Байт 3) Герц")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("9.Что такое «фишинг»?")
+print("Вид зимней рыбалки 2) Способ охлаждения 3) Интернет-мошенничество")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 3:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+print("10. Программа, позволяющая просматривать веб-сайты, называется:")
+print("1) Браузер 2) Транслятор 3) Мессенджер")
+
+otvet = float(input("Введите ответ: "))
+    
+if otvet == 2:
+    print("Правильно")
+    result = result + 1
+else:
+    print("Неправильно")
+
+
+print("Ваши балы:", result)
+
+
+
+import math
+
+print('Введите коофиценты квадратного уравнения при виде "D = b2-4ac" ')
+
+a = float(input("Введите коофицент A"))
+b = float(input("Введите коофицент B"))
+c = float(input("Введите коофицент C"))
+D = b * 2 - 4 * a * c
+
+if D > 0:
+    X1 = (-b + math.sqrt(D)) / (2*a)
+    X2 = (-b - math.sqrt(D)) / (2*a)
+    print(f"Уравнение имеет два корня:\nx1 = {X1}\nx2 = {X2}")
+
+elif D == 0:
+    X = -b / (2*a)
+    print(f"Уравнение имеет один корень:\nx = {X}")
+
+else:
+    print("Уравнение не имеет действительных корней (D < 0).")
+
+
+
+
+
+sum = 0
+chislo = 0
+
+while True:
+    try:
+        x = float(input())
+        
+        if x % 2 == 0:
+            even_sum += x
+            even_count += 1
+            
+        if x == 100:
+            break
+
+    except ValueError:
+        continue
+
+print(even_sum / even_count)
+
+
+
+
+text = input("Введите текст: ").strip()
+
+
+words = text.split()
+
+
+all_correct = True
+for word in words:
+    if word and not word[0].upper() in ['A', 'B', 'C']:
+        all_correct = False
+        break
+
+if all_correct and words:
+    print("YES")
+else:
+    print("NO")
